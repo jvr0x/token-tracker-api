@@ -1,0 +1,1 @@
+ALTER TABLE "tokens" ALTER COLUMN "price_usd" SET DATA TYPE bigint;
