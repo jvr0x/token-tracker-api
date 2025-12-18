@@ -41,8 +41,8 @@ tokens.post("/", async (c) => {
   const parsed = CreateTokenInput.safeParse(body);
 
   if (!parsed.success) {
-    // Return first validation error
-    const error = parsed.error.errors[0]?.message ?? "invalid input";
+    // Return first validation error (Zod v4 uses .issues)
+    const error = parsed.error.issues[0]?.message ?? "invalid input";
     return c.json({ error }, 400);
   }
 
@@ -65,7 +65,7 @@ tokens.put("/:id", async (c) => {
   const parsed = CreateTokenInput.safeParse(await c.req.json());
 
   if (!parsed.success) {
-    const error = parsed.error.errors[0]?.message ?? "invalid input";
+    const error = parsed.error.issues[0]?.message ?? "invalid input";
     return c.json({ error }, 400);
   }
 
